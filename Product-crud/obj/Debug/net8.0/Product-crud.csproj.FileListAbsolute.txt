@@ -140,3 +140,6 @@
 /Users/macmac/Documents/product-crud/Product-crud/obj/Debug/net8.0/Product-crud.pdb
 /Users/macmac/Documents/product-crud/Product-crud/obj/Debug/net8.0/Product-crud.genruntimeconfig.cache
 /Users/macmac/Documents/product-crud/Product-crud/obj/Debug/net8.0/ref/Product-crud.dll
+/Users/macmac/Documents/product-crud/Product-crud/bin/Debug/net8.0/BCrypt.Net-Next.dll
+/Users/macmac/Documents/product-crud/Product-crud/bin/Debug/net8.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/Users/macmac/Documents/product-crud/Product-crud/obj/Debug/net8.0/Product-crud.sourcelink.json
