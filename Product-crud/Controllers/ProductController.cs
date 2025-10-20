@@ -27,24 +27,48 @@ namespace Product_crud.Controllers
         // fetch all products
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<IEnumerable<ProductResponseDto>>> GetAllProducts()
+        public async Task<ActionResult<PageResult<ProductResponseDto>>> GetAllProducts([FromQuery] ProductFilterParams filterParams)
         {
-            _logger.LogInformation("Getting all products");
-            var products = await _productRepository.GetAllAsync();
+            _logger.LogInformation("Getting products with filters");
+            var products = await _productRepository.GetAllAsync(filterParams);
 
-            var response = products.Select(p => new ProductResponseDto
+            var response = new PageResult<ProductResponseDto>
             {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                Price = p.Price,
-                Stock = p.Stock,
-                CreatedAt = p.createdAt
+                Data = products.Data.Select(p => new ProductResponseDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Description = p.Description,
+                    Price = p.Price,
+                    Stock = p.Stock,
+                    CreatedAt = p.createdAt
+                }).ToList(),
+                PageNumebr = products.PageNumebr,
+                PageSize = products.PageSize,
+                TotalRecords = products.TotalRecords,
+                TotalPages = products.TotalPages,
+                // HasNext = products.HasNext,
+                // HasPrevious = products.HasPrevious
+            };
+
+
+            // var response = products.Select(p => new ProductResponseDto
+            // {
+            //     Id = p.Id,
+            //     Name = p.Name,
+            //     Description = p.Description,
+            //     Price = p.Price,
+            //     Stock = p.Stock,
+            //     CreatedAt = p.createdAt
+            // });
+
+
+
+            return Ok(new
+            {
+                message = "success",
+                data = response
             });
-
-
-
-            return Ok(new { message = "success", data = response });
         }
 
         [HttpGet("{id}")]

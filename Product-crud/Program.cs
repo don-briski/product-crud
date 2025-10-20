@@ -8,6 +8,7 @@ using Product_crud.Repository;
 using Product_crud.Services;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Product_crud.Migrations;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -106,7 +107,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
+app.UseMiddleware<GlobalExceptionMiddleware>();
 app.UseHttpsRedirection();
 app.UseCors("AllowAll");
 app.UseAuthentication();
